@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icon.svg" width="128" height="128" alt="unfinder app icon">
+</p>
+
 # unfinder
 
 Keep Finder out of Cmd+Tab. One-line install, runs at login, no SIP changes.
