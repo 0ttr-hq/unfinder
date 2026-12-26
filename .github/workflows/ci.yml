@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint shell scripts
+        run: |
+          command -v shellcheck >/dev/null || brew install shellcheck
+          shellcheck install.sh uninstall.sh
+
+      - name: Build with SwiftPM
+        run: swift build -c release
+
+      - name: Build with swiftc
+        run: swiftc -O -o finder-autoquit Sources/finder-autoquit/main.swift
+
+      - name: Smoke test CLI
+        run: |
+          test "$(./finder-autoquit --version)" = "finder-autoquit 0.1.0"
+          ./finder-autoquit --help
+          ./finder-autoquit --status
