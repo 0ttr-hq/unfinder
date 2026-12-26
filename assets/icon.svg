@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="unfinder app icon">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#11161F"/>
+      <stop offset="100%" stop-color="#090B0F"/>
+    </linearGradient>
+    <radialGradient id="ambient-glow" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#2DE2E6" stop-opacity="0.16"/>
+      <stop offset="65%" stop-color="#178E96" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#090B0F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="slash-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C6FBFC"/>
+      <stop offset="48%" stop-color="#2DE2E6"/>
+      <stop offset="100%" stop-color="#178E96"/>
+    </linearGradient>
+    <clipPath id="face-clip">
+      <rect x="56" y="56" width="144" height="144" rx="34"/>
+    </clipPath>
+  </defs>
+
+  <!-- macOS squircle base -->
+  <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#bg-grad)"/>
+  <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#ambient-glow)"/>
+  <rect x="13" y="13" width="230" height="230" rx="53" fill="none" stroke="#178E96" stroke-opacity="0.45" stroke-width="2"/>
+
+  <!-- Stylized Finder face (dimmed behind slash) -->
+  <g clip-path="url(#face-clip)">
+    <rect x="56" y="56" width="144" height="144" fill="#178E96" fill-opacity="0.10"/>
+    <path d="M 56 56 L 138 56 C 122 92 115 114 113 135 L 135 135 C 132 160 130 180 128 200 L 56 200 Z" fill="#178E96" fill-opacity="0.24"/>
+    <path d="M 138 56 C 122 92 115 114 113 135 L 135 135 C 132 160 130 180 128 200" fill="none" stroke="#2DE2E6" stroke-opacity="0.58" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <rect x="56" y="56" width="144" height="144" rx="34" fill="none" stroke="#178E96" stroke-opacity="0.78" stroke-width="5"/>
+
+  <!-- Eyes (symmetric, positioned cleanly on either side of the diagonal slash) -->
+  <rect x="80" y="106" width="10" height="22" rx="5" fill="#C6FBFC" fill-opacity="0.78"/>
+  <rect x="166" y="106" width="10" height="22" rx="5" fill="#C6FBFC" fill-opacity="0.78"/>
+
+  <!-- Smile -->
+  <path d="M 86 154 Q 128 184 170 154" fill="none" stroke="#C6FBFC" stroke-opacity="0.78" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- Diagonal hide/dismiss slash with dark knockout gap -->
+  <line x1="50" y1="50" x2="206" y2="206" stroke="#090B0F" stroke-width="22" stroke-linecap="round"/>
+  <line x1="50" y1="50" x2="206" y2="206" stroke="url(#slash-grad)" stroke-width="13" stroke-linecap="round"/>
+</svg>
