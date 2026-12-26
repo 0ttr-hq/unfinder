@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 300" width="800" height="300" role="img" aria-label="Before and after Cmd+Tab comparison showing Finder removed by unfinder">
+  <defs>
+    <radialGradient id="right-glow" cx="75%" cy="50%" r="38%">
+      <stop offset="0%" stop-color="#2DE2E6" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#090B0F" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="finder-tile-clip">
+      <rect x="0" y="0" width="48" height="48" rx="11"/>
+    </clipPath>
+
+    <!-- Reusable app icons (48x48) -->
+    <g id="icon-safari">
+      <rect x="0" y="0" width="48" height="48" rx="11" fill="#1C293D"/>
+      <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="10.25" fill="none" stroke="#334E73" stroke-width="1.5"/>
+      <circle cx="24" cy="24" r="15" fill="none" stroke="#60A5FA" stroke-width="2"/>
+      <g transform="rotate(40 24 24)">
+        <polygon points="24,12 27.5,24 24,24" fill="#F87171"/>
+        <polygon points="24,12 20.5,24 24,24" fill="#FCA5A5"/>
+        <polygon points="24,36 27.5,24 24,24" fill="#CBD5E1"/>
+        <polygon points="24,36 20.5,24 24,24" fill="#F8FAFC"/>
+      </g>
+      <circle cx="24" cy="24" r="2.2" fill="#0F172A"/>
+    </g>
+
+    <g id="icon-terminal">
+      <rect x="0" y="0" width="48" height="48" rx="11" fill="#11151D"/>
+      <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="10.25" fill="none" stroke="#334155" stroke-width="1.5"/>
+      <polyline points="12,17 20,23 12,29" fill="none" stroke="#2DE2E6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="23" y1="30" x2="35" y2="30" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <g id="icon-finder">
+      <g clip-path="url(#finder-tile-clip)">
+        <rect x="0" y="0" width="48" height="48" fill="#60A5FA"/>
+        <path d="M 0 0 L 27 0 C 22 12 20 19 19 26 L 26 26 C 25 34 25 41 24 48 L 0 48 Z" fill="#2563EB"/>
+        <path d="M 27 0 C 22 12 20 19 19 26 L 26 26 C 25 34 25 41 24 48" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linejoin="round"/>
+      </g>
+      <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="10.25" fill="none" stroke="#93C5FD" stroke-opacity="0.5" stroke-width="1.5"/>
+      <rect x="12" y="13" width="3.5" height="8" rx="1.75" fill="#0F172A"/>
+      <rect x="32.5" y="13" width="3.5" height="8" rx="1.75" fill="#0F172A"/>
+      <path d="M 12 31 Q 24 40 36 31" fill="none" stroke="#0F172A" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+
+    <g id="icon-vscode">
+      <rect x="0" y="0" width="48" height="48" rx="11" fill="#17253B"/>
+      <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="10.25" fill="none" stroke="#2D4A73" stroke-width="1.5"/>
+      <path d="M 31 11 L 37 14 L 37 34 L 31 37 L 18 24 Z" fill="#38BDF8" fill-opacity="0.25"/>
+      <path d="M 12 18 L 31 34 L 36 32 L 36 16 L 31 14 L 12 30" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <g id="icon-music">
+      <rect x="0" y="0" width="48" height="48" rx="11" fill="#321826"/>
+      <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="10.25" fill="none" stroke="#6E2B4A" stroke-width="1.5"/>
+      <path d="M 20 31 L 20 16 L 34 13 L 34 28" fill="none" stroke="#FB7185" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="20" y1="20" x2="34" y2="17" stroke="#FB7185" stroke-width="2.2"/>
+      <circle cx="17" cy="31.5" r="3.6" fill="#FB7185"/>
+      <circle cx="31" cy="28.5" r="3.6" fill="#FB7185"/>
+    </g>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect x="0" y="0" width="800" height="300" rx="16" fill="#090B0F"/>
+  <rect x="0" y="0" width="800" height="300" rx="16" fill="url(#right-glow)"/>
+  <rect x="1" y="1" width="798" height="298" rx="15" fill="none" stroke="#1E2430" stroke-width="1.5"/>
+
+  <!-- Center divider and transition arrow -->
+  <line x1="400" y1="28" x2="400" y2="272" stroke="#1E2430" stroke-width="1.5"/>
+  <circle cx="400" cy="148" r="16" fill="#121720" stroke="#178E96" stroke-width="1.5"/>
+  <polyline points="397,142 404,148 397,154" fill="none" stroke="#2DE2E6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- LEFT PANEL: Before -->
+  <text x="200" y="52" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#94A3B8">Before</text>
+
+  <!-- Before Cmd+Tab switcher bar (5 apps) -->
+  <rect x="36" y="96" width="328" height="104" rx="22" fill="#1A1D24" stroke="#2A303C" stroke-width="1.5"/>
+
+  <!-- Finder selection box in Before switcher -->
+  <rect x="169" y="105" width="62" height="62" rx="15" fill="#283040" stroke="#64748B" stroke-width="1.5"/>
+
+  <!-- App icons (Before) -->
+  <use xlink:href="#icon-safari" x="56" y="112"/>
+  <use xlink:href="#icon-terminal" x="116" y="112"/>
+  <use xlink:href="#icon-finder" x="176" y="112"/>
+  <use xlink:href="#icon-vscode" x="236" y="112"/>
+  <use xlink:href="#icon-music" x="296" y="112"/>
+
+  <!-- Active app label (Before) -->
+  <text x="200" y="186" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#E2E8F0">Finder</text>
+
+  <!-- Caption (Before) -->
+  <text x="200" y="246" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#94A3B8">Finder clutters your app switcher</text>
+
+  <!-- RIGHT PANEL: After (with unfinder) -->
+  <text x="600" y="52" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#F1F5F9">After (with <tspan fill="#2DE2E6">unfinder</tspan>)</text>
+
+  <!-- After Cmd+Tab switcher bar (4 apps) -->
+  <rect x="466" y="96" width="268" height="104" rx="22" fill="#1A1D24" stroke="#178E96" stroke-width="1.5"/>
+
+  <!-- Terminal selection box in After switcher -->
+  <rect x="539" y="105" width="62" height="62" rx="15" fill="#178E96" fill-opacity="0.22" stroke="#2DE2E6" stroke-width="1.5"/>
+
+  <!-- App icons (After: Safari, Terminal, VS Code, Music) -->
+  <use xlink:href="#icon-safari" x="486" y="112"/>
+  <use xlink:href="#icon-terminal" x="546" y="112"/>
+  <use xlink:href="#icon-vscode" x="606" y="112"/>
+  <use xlink:href="#icon-music" x="666" y="112"/>
+
+  <!-- Active app label (After) -->
+  <text x="570" y="186" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#C6FBFC">Terminal</text>
+
+  <!-- Caption (After) -->
+  <text x="600" y="246" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#E2E8F0">Clean. Only apps you are using.</text>
+</svg>

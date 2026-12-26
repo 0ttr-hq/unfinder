@@ -1,7 +1,7 @@
 import AppKit
 import CoreGraphics
 
-private let version = "0.1.0"
+private let version = "0.2.0"
 private let finderBundleID = "com.apple.finder"
 
 private func runningFinder() -> NSRunningApplication? {
@@ -39,7 +39,7 @@ private func writeStderr(_ message: String) {
 
 private func printHelp() {
     print("""
-    usage: finder-autoquit [--status | --once | --version | --help]
+    usage: unfinder [--status | --once | --version | --help]
 
     Run with no arguments to start the background daemon.
       --status       Print whether Finder is running, its window count, and focus state.
@@ -49,7 +49,7 @@ private func printHelp() {
     """)
 }
 
-private final class FinderAutoQuitController: NSObject, NSApplicationDelegate {
+private final class UnfinderController: NSObject, NSApplicationDelegate {
     private var hadOpenWindow = false
     private var launchTime = Date.distantPast
     private var lastTerminateAttempt = Date.distantPast
@@ -189,7 +189,7 @@ private final class FinderAutoQuitController: NSObject, NSApplicationDelegate {
 
 let args = Array(CommandLine.arguments.dropFirst())
 if args == ["--version"] || args == ["-v"] {
-    print("finder-autoquit \(version)")
+    print("unfinder \(version)")
     exit(0)
 }
 
@@ -231,12 +231,12 @@ if args == ["--once"] {
 }
 
 if !args.isEmpty {
-    writeStderr("usage: finder-autoquit [--status | --once | --version | --help]")
+    writeStderr("usage: unfinder [--status | --once | --version | --help]")
     exit(2)
 }
 
 let app = NSApplication.shared
 app.setActivationPolicy(.prohibited)
-private let controller = FinderAutoQuitController()
+private let controller = UnfinderController()
 app.delegate = controller
 app.run()

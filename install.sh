@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-RAW_BASE_URL="https://raw.githubusercontent.com/0ttr-hq/finder-autoquit/main"
-INSTALL_DIR="$HOME/.local/share/finder-autoquit"
-PLIST_PATH="$HOME/Library/LaunchAgents/com.local.finder-autoquit.plist"
+RAW_BASE_URL="https://raw.githubusercontent.com/0ttr-hq/unfinder/main"
+INSTALL_DIR="$HOME/.local/share/unfinder"
+PLIST_PATH="$HOME/Library/LaunchAgents/com.local.unfinder.plist"
 KEEP_DESKTOP=0
 
 usage() {
@@ -43,22 +43,22 @@ if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
 fi
 
 if [ -n "$SCRIPT_DIR" ] \
-   && [ -f "$SCRIPT_DIR/Sources/finder-autoquit/main.swift" ] \
+   && [ -f "$SCRIPT_DIR/Sources/unfinder/main.swift" ] \
    && [ -f "$SCRIPT_DIR/uninstall.sh" ]; then
-  SRC_MAIN="$SCRIPT_DIR/Sources/finder-autoquit/main.swift"
+  SRC_MAIN="$SCRIPT_DIR/Sources/unfinder/main.swift"
   SRC_UNINSTALL="$SCRIPT_DIR/uninstall.sh"
 else
   TMP_DIR="$(mktemp -d)"
   trap 'rm -rf "$TMP_DIR"' EXIT
   SRC_MAIN="$TMP_DIR/main.swift"
   SRC_UNINSTALL="$TMP_DIR/uninstall.sh"
-  curl -fsSL "$RAW_BASE_URL/Sources/finder-autoquit/main.swift" -o "$SRC_MAIN"
+  curl -fsSL "$RAW_BASE_URL/Sources/unfinder/main.swift" -o "$SRC_MAIN"
   curl -fsSL "$RAW_BASE_URL/uninstall.sh" -o "$SRC_UNINSTALL"
 fi
 
 mkdir -p "$INSTALL_DIR" "$(dirname "$PLIST_PATH")"
-swiftc -O -o "$INSTALL_DIR/finder-autoquit" "$SRC_MAIN"
-cp "$SRC_MAIN" "$INSTALL_DIR/finder-autoquit.swift"
+swiftc -O -o "$INSTALL_DIR/unfinder" "$SRC_MAIN"
+cp "$SRC_MAIN" "$INSTALL_DIR/unfinder.swift"
 cp "$SRC_UNINSTALL" "$INSTALL_DIR/uninstall.sh"
 chmod +x "$INSTALL_DIR/uninstall.sh"
 
@@ -78,10 +78,10 @@ cat > "$PLIST_PATH" <<EOF
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>com.local.finder-autoquit</string>
+  <string>com.local.unfinder</string>
   <key>ProgramArguments</key>
   <array>
-    <string>$INSTALL_DIR/finder-autoquit</string>
+    <string>$INSTALL_DIR/unfinder</string>
   </array>
   <key>RunAtLoad</key>
   <true/>
@@ -95,7 +95,7 @@ cat > "$PLIST_PATH" <<EOF
 </plist>
 EOF
 
-launchctl bootout "gui/$(id -u)/com.local.finder-autoquit" 2>/dev/null || true
+launchctl bootout "gui/$(id -u)/com.local.unfinder" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$PLIST_PATH"
 
-echo "Installed finder-autoquit to $INSTALL_DIR and loaded com.local.finder-autoquit."
+echo "Installed unfinder to $INSTALL_DIR and loaded com.local.unfinder."

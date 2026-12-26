@@ -2,15 +2,15 @@
 import PackageDescription
 
 let package = Package(
-    name: "finder-autoquit",
+    name: "unfinder",
     platforms: [.macOS(.v13)],
     products: [
-        .executable(name: "finder-autoquit", targets: ["finder-autoquit"])
+        .executable(name: "unfinder", targets: ["unfinder"])
     ],
     targets: [
         .executableTarget(
-            name: "finder-autoquit",
-            path: "Sources/finder-autoquit"
+            name: "unfinder",
+            path: "Sources/unfinder"
         )
     ]
 )

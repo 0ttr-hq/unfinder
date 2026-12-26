@@ -21,10 +21,10 @@ jobs:
         run: swift build -c release
 
       - name: Build with swiftc
-        run: swiftc -O -o finder-autoquit Sources/finder-autoquit/main.swift
+        run: swiftc -O -o unfinder Sources/unfinder/main.swift
 
       - name: Smoke test CLI
         run: |
-          test "$(./finder-autoquit --version)" = "finder-autoquit 0.1.0"
-          ./finder-autoquit --help
-          ./finder-autoquit --status
+          test "$(./unfinder --version)" = "unfinder 0.2.0"
+          ./unfinder --help
+          ./unfinder --status
