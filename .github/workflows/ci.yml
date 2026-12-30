@@ -12,19 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Lint shell scripts
-        run: |
-          command -v shellcheck >/dev/null || brew install shellcheck
-          shellcheck install.sh uninstall.sh
+      - name: Ensure shellcheck
+        run: command -v shellcheck >/dev/null || brew install shellcheck
 
-      - name: Build with SwiftPM
-        run: swift build -c release
+      - name: Lint
+        run: make lint
 
-      - name: Build with swiftc
-        run: swiftc -O -o unfinder Sources/unfinder/main.swift
-
-      - name: Smoke test CLI
-        run: |
-          test "$(./unfinder --version)" = "unfinder 0.2.0"
-          ./unfinder --help
-          ./unfinder --status
+      - name: Test
+        run: make test
